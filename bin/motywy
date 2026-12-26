@@ -1,0 +1,157 @@
+#!/usr/bin/env python3
+"""Termiiiinal — komenda `motywy`: lista, zmiana i klikalny wybór motywu."""
+import argparse
+import os
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
+sys.path.insert(0, ROOT)
+
+from termiiiinal import VERSION  # noqa: E402
+from termiiiinal.config import config_path, load_config  # noqa: E402
+from termiiiinal.themes import THEME_ORDER, THEMES, hex_to_rgb  # noqa: E402
+
+DESC = {
+    "neon": "granat · cyjan · fiolet",
+    "matrix": "czerń · neonowa zieleń",
+    "sunset": "śliwka · róż · pomarańcz",
+    "ocean": "głębia · turkus · błękit",
+    "retro": "CRT · bursztyn",
+}
+
+
+def inside_termiiiinal() -> bool:
+    return (os.environ.get("TERM_PROGRAM") == "Termiiiinal"
+            and os.environ.get("TERMIIIINAL_TUI") == "1"
+            and sys.stdout.isatty())
+
+
+def fg(hex_color: str, text: str, bold: bool = False) -> str:
+    r, g, b = (int(round(c * 255)) for c in hex_to_rgb(hex_color))
+    return f"{'\x1b[1m' if bold else ''}\x1b[38;2;{r};{g};{b}m{text}\x1b[0m"
+
+
+def active_theme() -> str:
+    env = os.environ.get("TERMIIIINAL_THEME")
+    cfg = load_config()
+    if cfg.get("configured") and cfg.get("theme") in THEME_ORDER:
+        # konfiguracja jest aktualizowana przy każdej zmianie motywu
+        return cfg["theme"]
+    if env in THEME_ORDER:
+        return env
+    return "neon"
+
+
+def resolve_name(arg: str, active: str):
+    raw = arg.strip().lower()
+    if raw in THEME_ORDER:
+        return raw
+    if raw.isdigit():
+        idx = int(raw) - 1
+        if 0 <= idx < len(THEME_ORDER):
+            return THEME_ORDER[idx]
+        return None
+    if raw in ("next", "następny", "nastepny"):
+        return THEME_ORDER[(THEME_ORDER.index(active) + 1) % len(THEME_ORDER)]
+    if raw in ("prev", "previous", "poprzedni"):
+        return THEME_ORDER[(THEME_ORDER.index(active) - 1) % len(THEME_ORDER)]
+    return None
+
+
+def print_list(color: bool, active: str) -> None:
+    if color:
+        title = fg(THEMES[active]["palette"][6], "Motywy Termiiiinala", True)
+        label = fg(THEMES[active]["palette"][7], f"aktywny: {THEMES[active]['label']}")
+        print(f"  {title}  ·  {label}")
+    else:
+        print(f"  Motywy Termiiiinala  ·  aktywny: {THEMES[active]['label']}")
+    for i, name in enumerate(THEME_ORDER, start=1):
+        t = THEMES[name]
+        pal = t["palette"]
+        is_active = name == active
+        marker = "›" if is_active else " "
+        swatch = "███"
+        if color:
+            swatch = (fg(pal[6], "█") + fg(pal[5], "█") + fg(pal[4], "█"))
+            num = fg(t["palette"][8] if not is_active else pal[6], f"{i}", True)
+            nlabel = fg(pal[6] if is_active else t["fg"], f"{t['label']:<8}", True)
+            desc = fg(t["palette"][8], DESC.get(name, ""))
+            tail = "  " + fg(pal[2], "● aktywny", True) if is_active else ""
+            mark = fg(pal[6], marker, True)
+            print(f"  {mark} {num}  {nlabel} {swatch}  {desc:<26}{tail}")
+        else:
+            tail = "  [aktywny]" if is_active else ""
+            print(f"  {marker} {i}  {t['label']:<8} ███  {DESC.get(name, ''):<26}{tail}")
+    if color:
+        print("  " + fg(THEMES[active]["palette"][7],
+                       "Użycie: motywy <nazwa|numer|next|prev>  ·  motywy = wybierz interaktywnie  ·  --lista"))
+    else:
+        print("  Użycie: motywy <nazwa|numer|next|prev>  ·  motywy = wybierz interaktywnie  ·  --lista")
+
+
+def build_parser() -> argparse.ArgumentParser:
+    p = argparse.ArgumentParser(
+        prog="motywy",
+        description="Termiiiinal — motywy: lista, zmiana (OSC 7790) i interaktywny wybór (OSC 7791).",
+        epilog=(
+            "Przykłady:\n"
+            "  motywy                 # interaktywny wybór motywu (w Termiiiinalu)\n"
+            "  motywy matrix          # ustaw motyw Matrix\n"
+            "  motywy 4               # ustaw 4. motyw (Ocean)\n"
+            "  motywy next            # następny motyw\n"
+            "  motywy --lista         # wypisz motywy (także bez interakcji)\n"
+        ),
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+    )
+    p.add_argument("theme", nargs="?", help="nazwa, numer 1-5, next lub prev")
+    p.add_argument("-l", "--lista", "--list", dest="lista", action="store_true",
+                   help="wypisz listę motywów (bez otwierania wyboru)")
+    p.add_argument("--no-color", action="store_true", help="bez kolorów ANSI")
+    p.add_argument("--version", action="version", version=f"Termiiiinal motywy {VERSION}")
+    return p
+
+
+def main(argv=None) -> int:
+    args = build_parser().parse_args(argv)
+    active = active_theme()
+    use_color = (sys.stdout.isatty() and not args.no_color
+                 and not os.environ.get("NO_COLOR"))
+
+    if args.theme:
+        name = resolve_name(args.theme, active)
+        if name is None:
+            sys.stderr.write(f"motywy: nie znam motywu '{args.theme}'. Dostępne: {', '.join(THEME_ORDER)}\n")
+            print_list(use_color, active)
+            return 1
+        t = THEMES[name]
+        if inside_termiiiinal():
+            # OSC 7790 -> aplikacja ustawia motyw i zapisuje go w konfiguracji
+            sys.stdout.write(f"\x1b]7790;{name}\x07")
+            msg = f"✓ Motyw: {t['label']} — zapisano w konfiguracji"
+            if use_color:
+                msg = fg(t["palette"][2], msg, True)
+            sys.stdout.write(msg + "\n")
+            sys.stdout.flush()
+            return 0
+        # poza Termiiiinalem — tylko podgląd/podpowiedź
+        sample = f"  {t['label']}  ·  {DESC.get(name, '')}"
+        if use_color:
+            sample = "  " + fg(t["palette"][6], t["label"], True) + "  ·  " + fg(t["palette"][7], DESC.get(name, ""))
+        print(sample)
+        print("  Poza Termiiiinalem nie zmienię motywu okna. Uruchom: termiiiinal --theme " + name)
+        return 0
+
+    if not args.lista and inside_termiiiinal():
+        # OSC 7791 -> aplikacja otwiera klikalny wybór motywu z podglądem na żywo
+        sys.stdout.write("\x1b]7791;\x07")
+        sys.stdout.flush()
+        return 0
+
+    print_list(use_color, active)
+    if not inside_termiiiinal():
+        print("  (Wewnątrz Termiiiinala samo `motywy` otwiera klikalny wybór z podglądem na żywo.)")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

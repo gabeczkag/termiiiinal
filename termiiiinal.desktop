@@ -1,0 +1,15 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Termiiiinal
+GenericName=Terminal
+GenericName[pl]=Terminal
+Comment=Lekki, natywny terminal z drzewem katalogów w terminalu
+Comment[pl]=Lekki, natywny terminal z drzewem katalogów w terminalu
+Exec=termiiiinal
+Icon=termiiiinal
+Terminal=false
+Categories=System;TerminalEmulator;
+Keywords=shell;console;pty;tree;drzewo;
+StartupNotify=true
+StartupWMClass=pl.gabeczkag.Termiiiinal

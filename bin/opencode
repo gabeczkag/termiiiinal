@@ -1,0 +1,44 @@
+#!/usr/bin/env python3
+"""Nakładka `opencode` dla Termiiiinala.
+
+Synchronizuje motyw OpenCode z aktywnym motywem Termiiiinala, instaluje plugin
+paska statusu z danymi normalnego shella (user@host, katalog, gałąź, model),
+a potem uruchamia prawdziwy binarny `opencode` z tymi samymi argumentami.
+
+Dzięki temu opencode uruchomiony w Termiiiinalu (PATH ma najpierw bin/
+projektu) wygląda i działa jak część Termiiiinala. Poza Termiiiinalem działa
+tak samo — synchronizuje się z zapisaną konfiguracją.
+"""
+import os
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
+sys.path.insert(0, ROOT)
+
+from termiiiinal.opencode import find_real_opencode, sync_opencode_integration  # noqa: E402
+
+INFO_ARGS = {"--version", "-v", "--help", "-h", "completions"}
+
+
+def main(argv=None) -> int:
+    args = list(sys.argv[1:] if argv is None else argv)
+    real = find_real_opencode(exclude=[__file__])
+    if real is None:
+        print("opencode: nie znaleziono prawdziwego programu opencode w PATH "
+              "(pomijam nakładkę Termiiiinala).", file=sys.stderr)
+        return 127
+
+    # Przy prostych zapytaniach (--version/--help) nie dotykaj konfiguracji.
+    if not any(a in INFO_ARGS for a in args[:1]):
+        try:
+            sync_opencode_integration()
+        except Exception as exc:  # noqa: BLE001
+            print(f"opencode (Termiiiinal): nie udało się zsynchronizować motywu: {exc}",
+                  file=sys.stderr)
+
+    os.execvpe(real, [real] + args, os.environ)
+    return 127  # pragma: no cover
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1,0 +1,40 @@
+#!/usr/bin/env python3
+"""Termiiiinal — komenda `konfiguracja`: otwiera kreator ustawień w terminalu."""
+import argparse
+import os
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
+sys.path.insert(0, ROOT)
+
+from termiiiinal import VERSION  # noqa: E402
+from termiiiinal.config import config_path  # noqa: E402
+
+
+def inside_termiiiinal() -> bool:
+    return (os.environ.get("TERM_PROGRAM") == "Termiiiinal"
+            and os.environ.get("TERMIIIINAL_TUI") == "1"
+            and sys.stdout.isatty())
+
+
+def main(argv=None) -> int:
+    p = argparse.ArgumentParser(
+        prog="konfiguracja",
+        description="Termiiiinal — kreator konfiguracji (motyw, czcionka, układ, powłoka).",
+    )
+    p.add_argument("--version", action="version", version=f"Termiiiinal konfiguracja {VERSION}")
+    p.parse_args(argv)
+    if inside_termiiiinal():
+        # OSC 7792 -> aplikacja otwiera kreator konfiguracji
+        sys.stdout.write("\x1b]7792;\x07")
+        sys.stdout.flush()
+        return 0
+    print("Kreator konfiguracji otwiera się wewnątrz Termiiiinala:")
+    print("  • w terminalu wpisz:  konfiguracja")
+    print("  • albo uruchom:       termiiiinal --configure")
+    print(f"Plik konfiguracji: {config_path()}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
