@@ -202,6 +202,15 @@ Publikacja: repozytorium jest podłączone do GitHuba; po pushu na `main` workfl
 
 ## 🚀 Uruchomienie
 
+Najprościej — jedną komendą z sieci (auto-instalator pobiera aplikację i uruchamia się sam):
+
+```bash
+curl -fsSL https://gabeczkag.github.io/termiiiinal/install.sh | bash
+termiiiinal
+```
+
+albo lokalnie z repozytorium:
+
 ```bash
 cd /home/gabeczkag/betterterminalk
 ./bin/termiiiinal
