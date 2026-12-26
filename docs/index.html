@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Termiiiinal — terminal z drzewem katalogów, shellem i motywami</title>
-  <meta name="description" content="Termiiiinal — natywny terminal Linux (GTK4 + własny VT100/xterm): klikalne drzewo katalogów w buforze terminala, stale aktywny shell, 5 motywów, kreator konfiguracji i zintegrowany OpenCode. Bez UI GTK.">
+  <title>Termiiiinal — Twój nowy ulubiony terminal</title>
+  <meta name="description" content="Termiiiinal to nowoczesny terminal dla Linuksa: pliki i ulubiona powłoka w jednym oknie, pięć motywów, prosty kreator ustawień i dopasowany OpenCode. Instalacja jedną komendą.">
   <meta name="theme-color" content="#fff9f5">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Termiiiinal — terminal z drzewem katalogów">
-  <meta property="og:description" content="Natywny terminal Linux bez UI GTK: drzewo katalogów i shell w jednym buforze, 5 motywów, integracja z OpenCode.">
+  <meta property="og:title" content="Termiiiinal — Twój nowy ulubiony terminal">
+  <meta property="og:description" content="Pliki i terminal w jednym oknie. Pięć motywów, prosty start i instalacja jedną komendą.">
   <meta property="og:image" content="screenshot.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="icon.svg">
@@ -33,18 +33,17 @@
           <a href="#zrzut">Zrzut</a>
           <a href="#motywy">Motywy</a>
           <a href="#opencode">OpenCode</a>
-          <a href="#wydajnosc">Wydajność</a>
           <a href="#instalacja">Instalacja</a>
           <div class="nav-mobile-cta">
-            <a class="btn btn-secondary btn-sm" href="#instalacja">Zainstaluj</a>
-            <a class="btn btn-primary btn-sm repo-link" href="https://github.com/" data-repo-link>GitHub</a>
+            <a class="btn btn-secondary btn-sm repo-link" href="https://github.com/" data-repo-link>GitHub</a>
+            <a class="btn btn-primary btn-sm" href="#instalacja">Zainstaluj</a>
           </div>
         </nav>
 
         <div class="nav-actions">
-          <a class="btn btn-secondary btn-sm" href="#instalacja">Instalacja</a>
-          <a class="btn btn-primary btn-sm repo-link" href="https://github.com/" data-repo-link>
-            GitHub
+          <a class="btn btn-secondary btn-sm repo-link" href="https://github.com/" data-repo-link>GitHub</a>
+          <a class="btn btn-primary btn-sm" href="#instalacja">
+            Zainstaluj
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 7l5 5-5 5M18 12H6"/></svg>
           </a>
         </div>
@@ -61,29 +60,29 @@
     <section class="hero band-cream">
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <p class="pill-badge bg-mint"><span class="badge-dot" aria-hidden="true"></span> GTK4 · Python · własny VT100/xterm</p>
+          <p class="pill-badge bg-mint"><span class="badge-dot" aria-hidden="true"></span> Nowość · Twój terminal w nowej odsłonie</p>
           <h1>Terminal, który <span class="text-cta">widzi pliki</span> i&nbsp;nie udaje aplikacji.</h1>
           <p class="lead">
-            <strong>Termiiiinal</strong> to natywny terminal dla Linuksa, w&nbsp;którym drzewo katalogów,
-            aktywny shell, motywy i&nbsp;kreator konfiguracji są rysowane <em>wewnątrz bufora terminala</em>.
-            Klikalne, kolorowe, sterowane w&nbsp;pełni z&nbsp;klawiatury — bez pasków, paneli i&nbsp;przycisków GTK.
+            <strong>Termiiiinal</strong> to nowoczesny terminal dla Linuksa, w&nbsp;którym widzisz swoje pliki
+            i&nbsp;od razu pracujesz w&nbsp;ulubionej powłoce. Wszystko w&nbsp;jednym, eleganckim oknie —
+            bez zbędnych paneli i&nbsp;skomplikowanych ustawień.
           </p>
           <div class="hero-actions">
             <a class="btn btn-primary btn-lg" href="#instalacja">
-              Zainstaluj w 3 krokach
+              Zainstaluj jedną komendą
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 7l5 5-5 5M18 12H6"/></svg>
             </a>
-            <a class="btn btn-secondary btn-lg repo-link" href="https://github.com/" data-repo-link>Kod na GitHubie</a>
+            <a class="btn btn-secondary btn-lg" href="#funkcje">Poznaj możliwości</a>
           </div>
           <div class="quick-copy clay-card">
-            <code id="quick-cmd">cd betterterminalk &amp;&amp; ./install.sh &amp;&amp; termiiiinal</code>
-            <button class="copy-btn" type="button" data-copy-target="#quick-cmd" aria-label="Skopiuj polecenie">Kopiuj</button>
+            <code id="quick-cmd">curl -fsSL https://gabeczkag.github.io/termiiiinal/install.sh | bash</code>
+            <button class="copy-btn" type="button" data-copy-target="#quick-cmd" aria-label="Skopiuj polecenie instalacji">Kopiuj</button>
           </div>
-          <div class="hero-stats" aria-label="Najważniejsze liczby">
+          <div class="hero-stats" aria-label="Termiiiinal w liczbach">
             <div><strong>5</strong><span>motywów</span></div>
-            <div><strong>121</strong><span>ikon Nerd Font</span></div>
-            <div><strong>135</strong><span>testów bez GTK</span></div>
-            <div><strong>0</strong><span>pasków UI GTK</span></div>
+            <div><strong>121</strong><span>ikon plików</span></div>
+            <div><strong>1</strong><span>komenda instalacji</span></div>
+            <div><strong>0</strong><span>zbędnych okien</span></div>
           </div>
         </div>
 
@@ -94,13 +93,13 @@
                 <svg viewBox="0 0 24 24"><path d="M4 5h6v4H4zM14 15h6v4h-6zM7 9v8h7"/></svg>
               </span>
               <div>
-                <div class="hero-card-title">Termiiiinal w akcji</div>
-                <div class="hero-card-sub">drzewo + shell · siatka 110×44</div>
+                <div class="hero-card-title">Twój nowy terminal</div>
+                <div class="hero-card-sub">pliki i powłoka w jednym oknie</div>
               </div>
             </div>
 
             <div class="progress-row">
-              <span>Konfiguracja gotowa</span>
+              <span>Gotowe do pracy</span>
               <strong>100%</strong>
             </div>
             <div class="progress-track" aria-hidden="true"><span style="width:100%"></span></div>
@@ -108,31 +107,30 @@
             <div class="preview-terminal" id="term-demo" data-theme="neon">
               <div class="term-bar">
                 <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                <span class="term-title">~/betterterminalk — fish</span>
+                <span class="term-title">~/projekty — fish</span>
               </div>
               <div class="term-frame" aria-hidden="true">
                 <div class="tl-line"><span class="tl-c1">╭─</span> <b class="tl-accent">◆ TERMIIIINAL</b> <span class="tl-dim">· gabeczkag@laptop · fish</span> <span class="tl-right tl-dim">26 grudnia 2026</span></div>
-                <div class="tl-line"><span class="tl-c1">│</span> <b>betterterminalk/</b> <span class="tl-dim">· ~/betterterminalk</span> <span class="tl-right tl-dim">18:42:10 · wieczór</span></div>
+                <div class="tl-line"><span class="tl-c1">│</span> <b>projekty/</b> <span class="tl-dim">· ~/projekty</span> <span class="tl-right tl-dim">18:42:10 · wieczór</span></div>
                 <div class="tl-line"><span class="tl-c2">╰──────────────────────────────────────────────╯</span></div>
-                <div class="tl-line tl-gap"><span class="tl-accent2">⌂ Dom</span> <span class="tl-dim">›</span> <b>betterterminalk</b> <span class="tl-right tl-accent2">↑ W górę</span></div>
-                <div class="tl-line"><b class="tl-accent">betterterminalk/</b></div>
-                <div class="tl-line tl-selected"><span class="tl-dim">├──</span> <span class="tl-yellow">▸ assets</span> <span class="tl-right tl-dim">2,1 kB</span></div>
-                <div class="tl-line"><span class="tl-dim">├──</span> <b class="tl-green">▸ bin</b> <span class="tl-right tl-dim">5 elem.</span></div>
-                <div class="tl-line"><span class="tl-dim">├──</span> <b class="tl-accent2">▸ docs</b> <span class="tl-right tl-dim">4 elem.</span></div>
-                <div class="tl-line"><span class="tl-dim">├──</span> <b class="tl-purple">▸ termiiiinal</b> <span class="tl-right tl-dim">19 elem.</span></div>
-                <div class="tl-line"><span class="tl-dim">├──</span> <b class="tl-green">▸ tests</b> <span class="tl-right tl-dim">4 elem.</span></div>
-                <div class="tl-line"><span class="tl-dim">├──</span> install.sh* <span class="tl-right tl-dim">3,1 kB</span></div>
-                <div class="tl-line"><span class="tl-dim">╰──</span> README.md <span class="tl-right tl-dim">26 kB</span></div>
-                <div class="tl-line tl-gap tl-dim">  ✦ 6 katalogów · 4 pliki · łącznie 33 kB · ukryto 1</div>
-                <div class="tl-line tl-dim">  › Shell aktywny poniżej · ↑↓ wybór · Enter wejdź/otwórz · F6 przełącz</div>
+                <div class="tl-line tl-gap"><span class="tl-accent2">⌂ Dom</span> <span class="tl-dim">›</span> <b>projekty</b> <span class="tl-right tl-accent2">↑ W górę</span></div>
+                <div class="tl-line"><b class="tl-accent">projekty/</b></div>
+                <div class="tl-line tl-selected"><span class="tl-dim">├──</span> <span class="tl-yellow">▸ zdjęcia</span> <span class="tl-right tl-dim">2,1 kB</span></div>
+                <div class="tl-line"><span class="tl-dim">├──</span> <b class="tl-green">▸ dokumenty</b> <span class="tl-right tl-dim">5 elem.</span></div>
+                <div class="tl-line"><span class="tl-dim">├──</span> <b class="tl-accent2">▸ muzyka</b> <span class="tl-right tl-dim">12 elem.</span></div>
+                <div class="tl-line"><span class="tl-dim">├──</span> <b class="tl-purple">▸ notatki</b> <span class="tl-right tl-dim">8 elem.</span></div>
+                <div class="tl-line"><span class="tl-dim">├──</span> plan.html <span class="tl-right tl-dim">3,1 kB</span></div>
+                <div class="tl-line"><span class="tl-dim">╰──</span> lista-zakupów.md <span class="tl-right tl-dim">2,6 kB</span></div>
+                <div class="tl-line tl-gap tl-dim">  ✦ 5 katalogów · 2 pliki · łącznie 33 kB</div>
+                <div class="tl-line tl-dim">  › Wpisz polecenie poniżej · ↑↓ wybór · Enter wejdź/otwórz</div>
                 <div class="tl-shell">
-                  <div class="tl-line"><span class="tl-green">gabeczkag@laptop</span> <span class="tl-accent">betterterminalk</span> <span class="tl-dim">$</span> <span class="tl-cursor"></span></div>
+                  <div class="tl-line"><span class="tl-green">gabeczkag@laptop</span> <span class="tl-accent">projekty</span> <span class="tl-dim">$</span> <span class="tl-cursor"></span></div>
                 </div>
               </div>
             </div>
 
             <a class="btn btn-primary btn-block" href="#instalacja">
-              Uruchom Termiiiinal
+              Zainstaluj teraz
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 7l5 5-5 5M18 12H6"/></svg>
             </a>
           </div>
@@ -154,9 +152,9 @@
     <section class="section section-white" id="funkcje">
       <div class="wrap">
         <div class="section-head center">
-          <span class="pill-badge bg-blue">Funkcje</span>
-          <h2>Jeden terminal. Dwa panele. Zero kompromisów.</h2>
-          <p>Góra to pełnoszerokościowe drzewo katalogów rysowane ANSI truecolor. Dół to prawdziwy PTY z&nbsp;Twoją powłoką — widoczny od pierwszej sekundy.</p>
+          <span class="pill-badge bg-blue">Dlaczego Termiiiinal</span>
+          <h2>Wszystko, czego potrzebujesz. Nic, co przeszkadza.</h2>
+          <p>Zaprojektowany, żeby praca z plikami i terminalem była po prostu przyjemniejsza — od pierwszego uruchomienia.</p>
         </div>
         <div class="feature-grid">
           <article class="clay-card feature-card">
@@ -165,13 +163,13 @@
             </span>
             <div class="feature-body">
               <div class="feature-top">
-                <h3>Klikalne drzewo w terminalu</h3>
-                <span class="rating-pill">klikalne</span>
+                <h3>Twoje pliki zawsze pod ręką</h3>
+                <span class="rating-pill">prosto</span>
               </div>
-              <p>Foldery wchodzą, pliki otwierają się w domyślnej aplikacji. Breadcrumb, <code>↑ W górę</code>, hover z&nbsp;„łapką” i pełna obsługa klawiatury.</p>
+              <p>Klikalne drzewo folderów i plików masz zawsze przed oczami. Wejdź do katalogu, otwórz plik albo wróć wyżej — myszą lub klawiaturą.</p>
               <div class="meta-row">
-                <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM8 9h8M8 13h5"/></svg>121 ikon Nerd Font</span>
-                <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>breadcrumb + git</span>
+                <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM8 9h8M8 13h5"/></svg>czytelny widok plików</span>
+                <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>mysz i klawiatura</span>
               </div>
             </div>
           </article>
@@ -182,13 +180,13 @@
             </span>
             <div class="feature-body">
               <div class="feature-top">
-                <h3>Shell stale aktywny</h3>
-                <span class="rating-pill">PTY</span>
+                <h3>Ulubiona powłoka od startu</h3>
+                <span class="rating-pill">gotowe</span>
               </div>
-              <p>Prawdziwy PTY (<code>forkpty</code>) w dolnym panelu: fish, bash, zsh, sh. Obszary przewijania trzymają split, a ekran alternatywny (vim, htop, opencode) czysto przełącza tryb.</p>
+              <p>fish, bash, zsh albo sh — wpisujesz polecenia od razu, a ulubione programy działają tak, jak w klasycznym terminalu.</p>
               <div class="meta-row">
-                <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8v4l3 3M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/></svg>5000 linii scrollbacku</span>
-                <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>fokus F6 / Tab</span>
+                <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8v4l3 3M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/></svg>długa historia poleceń</span>
+                <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>szybkie przełączanie</span>
               </div>
             </div>
           </article>
@@ -199,13 +197,13 @@
             </span>
             <div class="feature-body">
               <div class="feature-top">
-                <h3>5 motywów, podgląd na żywo</h3>
+                <h3>Pięć motywów na żywo</h3>
                 <span class="rating-pill">live</span>
               </div>
-              <p>Neon, Matrix, Sunset, Ocean i&nbsp;Retro. <code>motywy</code> otwiera klikalny wybór z&nbsp;natychmiastowym podglądem całego okna, a wybór zapisuje się w&nbsp;configu.</p>
+              <p>Neon, Matrix, Sunset, Ocean i Retro. Kliknij motyw i zobacz od razu, jak zmienia się całe okno — Twój wybór zostaje zapamiętany.</p>
               <div class="meta-row">
-                <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 3v18"/></svg>truecolor 24-bit</span>
-                <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>zapis w configu</span>
+                <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 3v18"/></svg>podgląd na żywo</span>
+                <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>zapisuje się sam</span>
               </div>
             </div>
           </article>
@@ -216,13 +214,13 @@
             </span>
             <div class="feature-body">
               <div class="feature-top">
-                <h3>Wydajność na maxa</h3>
-                <span class="rating-pill">0,70 ms</span>
+                <h3>Szybki i płynny</h3>
+                <span class="rating-pill">bez lagów</span>
               </div>
-              <p>Cache wierszowy, maski glifów A8, jeden przebieg rysowania wiersza, hurtowy parser ASCII/CSI/SGR i adaptacyjne skanowanie drzewa.</p>
+              <p>Nawigacja po plikach i pisanie w terminalu reagują od razu. Wszystko działa lekko, nawet na dużych projektach.</p>
               <div class="meta-row">
-                <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 10-13h-7z"/></svg>~1,3 ms / wiersz</span>
-                <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V10M6 20v-4M18 20V4"/></svg>~17 MB/s feed VT</span>
+                <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 10-13h-7z"/></svg>natychmiastowa reakcja</span>
+                <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V10M6 20v-4M18 20V4"/></svg>płynne przewijanie</span>
               </div>
             </div>
           </article>
@@ -233,13 +231,13 @@
             </span>
             <div class="feature-body">
               <div class="feature-top">
-                <h3>OpenCode po naszemu</h3>
-                <span class="rating-pill">1:1</span>
+                <h3>OpenCode zawsze pod ręką</h3>
+                <span class="rating-pill">razem</span>
               </div>
-              <p>Nakładka <code>opencode</code> generuje 5 motywów V2 z&nbsp;palet Termiiiinala i&nbsp;dokłada pasek statusu z&nbsp;danych normalnego shella.</p>
+              <p>Korzystasz z OpenCode? W Termiiinalu wygląda spójnie z resztą okna i pokazuje najważniejsze informacje w czytelnym pasku statusu.</p>
               <div class="meta-row">
-                <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>user@host · katalog · fish</span>
-                <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>sync na żywo</span>
+                <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>dopasowany wygląd</span>
+                <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>działa od razu</span>
               </div>
             </div>
           </article>
@@ -250,13 +248,13 @@
             </span>
             <div class="feature-body">
               <div class="feature-top">
-                <h3>Kreator pierwszego startu</h3>
-                <span class="rating-pill">4 pola</span>
+                <h3>Konfiguracja bez stresu</h3>
+                <span class="rating-pill">łatwo</span>
               </div>
-              <p>Zamiast edytować JSON-y: w terminalu wybierasz motyw, czcionkę (10–20&nbsp;pt z żywym przeliczaniem siatki i PTY), układ i powłokę. Wszystko w <code>~/.config/termiiiinal/config.json</code>.</p>
+              <p>Przy pierwszym uruchomieniu kreator zapyta o motyw, czcionkę, układ i powłokę. Resztę zapamięta za Ciebie — bez edycji plików.</p>
               <div class="meta-row">
-                <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>motyw · czcionka · układ · shell</span>
-                <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>bez edycji plików</span>
+                <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>kreator na start</span>
+                <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>wszystko zapisane</span>
               </div>
             </div>
           </article>
@@ -268,29 +266,29 @@
     <section class="section band-cream" id="zrzut">
       <div class="wrap">
         <div class="section-head center">
-          <span class="pill-badge bg-purple">Prawdziwy zrzut ekranu</span>
+          <span class="pill-badge bg-purple">Zobacz na własne oczy</span>
           <h2>Tak wygląda codzienna praca</h2>
-          <p>Nagłówek z danymi normalnego shella (<code>user@host</code>, powłoka, katalog), polska data i godzina, klikalny breadcrumb i drzewo z ikonami — a pod spodem żywy prompt.</p>
+          <p>Czytelny nagłówek z datą i godziną, ulubione pliki pod ręką i gotowy do pracy terminal — wszystko w jednym oknie.</p>
         </div>
         <div class="showcase-grid">
           <div class="clay-card showcase-copy-card">
-            <h3>Wszystko w jednym buforze</h3>
+            <h3>Wszystko widoczne od razu</h3>
             <ul class="check-list">
-              <li><span class="check-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></span><span>Pasek tytułu na zrzucie należy do menedżera okien — cała reszta to bufor terminala.</span></li>
-              <li><span class="check-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></span><span>Nawigacja strzałkami nie rusza bufora shella; <code>F6</code>, <code>Tab</code> lub klik przełącza fokus.</span></li>
-              <li><span class="check-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></span><span>Wpisanie pierwszej litery automatycznie przechodzi do shella i wpisuje znak.</span></li>
-              <li><span class="check-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></span><span>Git: gałąź, liczba zmian i znaczniki <code>M/A/D/R/??</code> przy plikach.</span></li>
+              <li><span class="check-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></span><span>Pliki i foldery w jednym, czytelnym widoku — bez przeszukiwania kolejnych okien.</span></li>
+              <li><span class="check-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></span><span>Kliknij folder, aby do niego wejść, albo plik, aby go otworzyć.</span></li>
+              <li><span class="check-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></span><span>Klawiatura i mysz działają dokładnie tak, jak tego oczekujesz.</span></li>
+              <li><span class="check-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></span><span>Między plikami a terminalem przełączasz się jednym klawiszem.</span></li>
             </ul>
             <div class="hero-actions">
-              <a class="btn btn-secondary" href="screenshot.png" target="_blank" rel="noopener">Pełna rozdzielczość</a>
+              <a class="btn btn-secondary" href="screenshot.png" target="_blank" rel="noopener">Pełny rozmiar</a>
               <a class="btn btn-primary" href="#instalacja">Zainstaluj</a>
             </div>
           </div>
           <figure class="shot clay-card">
             <a href="screenshot.png" target="_blank" rel="noopener" aria-label="Powiększ zrzut ekranu Termiiiinala">
-              <img src="screenshot.png" alt="Termiiiinal: drzewo katalogów z nagłówkiem TERMIIIINAL, danymi gabeczkag@laptop · fish i shellem na dole" loading="lazy" width="1240" height="1000">
+              <img src="screenshot.png" alt="Termiiiinal — drzewo plików i terminal w jednym oknie" loading="lazy" width="1240" height="1000">
             </a>
-            <figcaption>Motyw Neon · MesloLGS Nerd Font Mono 13&nbsp;pt · siatka 110×44</figcaption>
+            <figcaption>Motyw Neon · przejrzysty układ · wszystko w jednym oknie</figcaption>
             <span class="float-tile tile tile-mint round shot-sticker" aria-hidden="true">
               <svg viewBox="0 0 24 24"><path d="M12 3l2.4 5.5L20 10l-5.6 1.5L12 17l-2.4-5.5L4 10l5.6-1.5z"/></svg>
             </span>
@@ -305,7 +303,7 @@
         <div class="section-head center">
           <span class="pill-badge bg-mint">Motywy</span>
           <h2>Pięć motywów. Całe okno zmienia kolor.</h2>
-          <p>W Termiiiinalu zmiana motywu przelicza paletę terminala, drzewo, nagłówki, hover, kreator i OpenCode na żywo. Kliknij motyw poniżej, aby zobaczyć go w podglądzie.</p>
+          <p>Wybierz nastrój, jaki Ci odpowiada. Kliknij motyw poniżej, aby zobaczyć go w podglądzie — w aplikacji zmiana działa tak samo, na żywo.</p>
         </div>
 
         <div class="theme-picker" role="group" aria-label="Wybór motywu">
@@ -322,7 +320,7 @@
               <span class="tile tile-purple tile-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.7 0 2-1.2 2-2 0-1.7 2-1.7 3.5-1.7 2 0 3.5-1.3 3.5-4.3A9 9 0 0 0 12 3z"/><circle cx="8" cy="11" r="1"/><circle cx="16" cy="11" r="1"/></svg></span>
               <div>
                 <strong>Wybór motywu</strong>
-                <span class="muted small">komenda <code>motywy</code></span>
+                <span class="muted small">zmiana jednym kliknięciem</span>
               </div>
             </div>
             <div class="mock-theme-list" aria-hidden="true">
@@ -345,38 +343,13 @@
               </div>
               <div class="term-frame" aria-hidden="true">
                 <div class="tl-line"><span class="tl-dim">$</span> motywy <span class="tl-green" id="mock-theme-cli">neon</span></div>
-                <div class="tl-line tl-dim">✓ Motyw: <span id="mock-theme-cli2">Neon</span> — zapisano w konfiguracji</div>
-                <div class="tl-line"><span class="tl-green">gabeczkag@laptop</span> <span class="tl-accent">betterterminalk</span> <span class="tl-dim">$</span> tree</div>
-                <div class="tl-line tl-dim">panel drzewa odświeżony (OSC 7788)</div>
+                <div class="tl-line tl-dim">✓ Motyw: <span id="mock-theme-cli2">Neon</span> — zapisano</div>
+                <div class="tl-line"><span class="tl-green">gabeczkag@laptop</span> <span class="tl-accent">projekty</span> <span class="tl-dim">$</span> tree</div>
+                <div class="tl-line tl-dim">drzewo plików odświeżone</div>
                 <div class="tl-line tl-dim">OpenCode: <span class="tl-green" id="mock-theme-oc">termiiiinal-neon</span></div>
                 <div class="tl-line"><span class="tl-accent">◆</span> <b class="tl-accent">TERMIIIINAL</b> <span class="tl-dim">· 5 motywów · podgląd na żywo</span></div>
               </div>
             </div>
-          </div>
-        </div>
-
-        <div class="command-grid">
-          <div class="clay-card command-card">
-            <div class="command-head">
-              <span>W Termiiiinalu</span>
-              <button class="copy-btn" type="button" data-copy-target="#cmd-motif">Kopiuj</button>
-            </div>
-            <pre id="cmd-motif"><code>motywy                 # klikalny wybór z podglądem na żywo
-motywy matrix          # zmień od razu i zapisz w configu
-motywy 4               # 4. motyw (Ocean)
-motywy next            # następny / prev
-motywy --lista         # lista bez otwierania wyboru</code></pre>
-          </div>
-          <div class="clay-card command-card">
-            <div class="command-head">
-              <span>Poza aplikacją / w CLI</span>
-              <button class="copy-btn" type="button" data-copy-target="#cmd-cli">Kopiuj</button>
-            </div>
-            <pre id="cmd-cli"><code>termiiiinal --theme sunset
-termiiiinal --font-size 15 --shell /bin/fish
-termiiiinal --configure        # kreator ustawień
-termiiiinal --no-tree          # klasyczny pełny terminal
-termiiiinal-tree ~/projekty -L 2</code></pre>
           </div>
         </div>
       </div>
@@ -386,137 +359,87 @@ termiiiinal-tree ~/projekty -L 2</code></pre>
     <section class="section band-cream" id="opencode">
       <div class="wrap">
         <div class="section-head center">
-          <span class="pill-badge bg-peach">Integracja</span>
-          <h2>OpenCode przerobiony pod Termiiiinala</h2>
-          <p>Nakładka <code>opencode</code> synchronizuje motyw i plugin, a potem uruchamia prawdziwy OpenCode. Działa w Termiiiinalu i w zwykłym shellu.</p>
+          <span class="pill-badge bg-peach">Współpraca</span>
+          <h2>OpenCode w Twoim terminalu</h2>
+          <p>Korzystasz z OpenCode? Termiiiinal przygotował dla niego wyjątkowe dopasowanie — bez ręcznej konfiguracji.</p>
         </div>
         <div class="opencode-grid">
           <article class="clay-card oc-card">
             <div class="oc-head">
               <span class="tile tile-purple tile-lg" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.7 0 2-1.2 2-2 0-1.7 2-1.7 3.5-1.7 2 0 3.5-1.3 3.5-4.3A9 9 0 0 0 12 3z"/><circle cx="8" cy="11" r="1"/><circle cx="12" cy="8" r="1"/><circle cx="16" cy="11" r="1"/></svg></span>
-              <h3>Motywy 1:1 z Termiiiinalem</h3>
+              <h3>Dopasowany wygląd</h3>
             </div>
-            <p>Generator tworzy kompletne motywy OpenCode V2: <code>termiiiinal-neon</code>, <code>-matrix</code>, <code>-sunset</code>, <code>-ocean</code>, <code>-retro</code>. Tło, tekst, składnia, Markdown i diffy pochodzą wprost z palet Termiiiinala.</p>
+            <p>Motywy OpenCode w kolorach wybranego motywu Termiiiinala. Wszystko wygląda spójnie od pierwszego uruchomienia — nic nie trzeba ustawiać ręcznie.</p>
           </article>
           <article class="clay-card oc-card">
             <div class="oc-head">
               <span class="tile tile-blue tile-lg" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
-              <h3>Pasek z danych shella</h3>
+              <h3>Informacje, które się przydają</h3>
             </div>
-            <p>Plugin <code>termiiiinal-shell</code> zastępuje stopkę promptu: <code>user@host · katalog · powłoka · gałąź · model</code>, a po prawej tytuł sesji. Na ekranie startowym dokłada <code>user@host · powłoka</code>.</p>
+            <p>W pasku statusu widzisz katalog, gałąź, powłokę, model i tytuł sesji. Zawsze wiesz, gdzie pracujesz i nad czym trwa rozmowa.</p>
           </article>
           <article class="clay-card oc-card">
             <div class="oc-head">
               <span class="tile tile-mint tile-lg" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5l2 2M20 12a8 8 0 0 1-14 5l-2-2M18 3v6h-6M6 21v-6h6"/></svg></span>
-              <h3>Synchronizacja na żywo</h3>
+              <h3>Zmiany bez restartu</h3>
             </div>
-            <p>Zmiana motywu w Termiiiinalu (<code>Ctrl+Shift+T</code>, <code>motywy</code>, kreator) aktualizuje <code>~/.config/opencode/cli.json</code>. Działający OpenCode przełącza motyw od razu, a Twoje ustawienia (<code>mouse</code>, <code>keybinds</code>…) zostają nietknięte.</p>
+            <p>Zmieniasz motyw w Termiiiinalu, a OpenCode od razu dostosowuje swoje kolory. Twoje dotychczasowe ustawienia zostają nietknięte.</p>
           </article>
           <article class="clay-card oc-card">
             <div class="oc-head">
               <span class="tile tile-peach tile-lg" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h.01M11 10h.01M15 10h.01M7 14h10"/></svg></span>
-              <h3>Zgodność terminala</h3>
+              <h3>Wygodne pisanie</h3>
             </div>
-            <p><code>Shift+Enter</code> jako nowa linia (<code>modifyOtherKeys</code>), <code>DEC 2026</code> synchronized output, grapheme clustering <code>2027</code>, odpowiedzi <code>OSC 4</code> i <code>CSI 14/16 t</code>, rozmiar komórek w pikselach w <code>TIOCSWINSZ</code>.</p>
+            <p>Nowa linia bez wysyłania wiadomości, płynne odpowiedzi i czytelny interfejs. Długie rozmowy z OpenCode prowadzi się po prostu przyjemnie.</p>
           </article>
-        </div>
-        <div class="clay-card command-card wide">
-          <div class="command-head">
-            <span>OpenCode w akcji</span>
-            <button class="copy-btn" type="button" data-copy-target="#cmd-oc">Kopiuj</button>
-          </div>
-          <pre id="cmd-oc"><code>opencode                                    # sync motywu + pluginu i start
-opencode --version                          # zapytania info bez dotykania configu
-termiiiinal-opencode-sync                   # ręczna synchronizacja z Termiiiinalem
-termiiiinal-opencode-sync matrix --print    # podgląd motywu OpenCode (JSON)</code></pre>
-        </div>
-      </div>
-    </section>
-
-    <!-- PERFORMANCE -->
-    <section class="section section-white" id="wydajnosc">
-      <div class="wrap">
-        <div class="section-head center">
-          <span class="pill-badge bg-purple">Mega zoptymalizowany</span>
-          <h2>Liczby, które czuć w palcach</h2>
-          <p>Pomiary na siatce 110×44 (okno 1240×1000, MesloLGS Nerd Font Mono 13&nbsp;pt). Cache wierszowy, maski glifów A8, hurtowy parser VT i jedno skanowanie drzewa.</p>
-        </div>
-        <div class="clay-card perf-card-wrap">
-          <div class="perf-wrap">
-            <table class="perf-table">
-              <thead>
-                <tr><th>Operacja</th><th>Przed</th><th>Teraz</th><th>Zysk</th></tr>
-              </thead>
-              <tbody>
-                <tr><td>Klatka z cache (pełny blit + dynamiczna warstwa)</td><td>~1,0 ms</td><td><b>~0,9 ms</b></td><td>~1,1×</td></tr>
-                <tr><td><code>invalidate()</code> + ta sama treść</td><td>9,5–20,7 ms</td><td><b>~1,15 ms</b></td><td>8–18×</td></tr>
-                <tr><td>Zmiana jednego wiersza (echo w shellu)</td><td>~21 ms</td><td><b>~1,3 ms</b></td><td>~16×</td></tr>
-                <tr><td>Pełny gęsty ekran TUI — wszystkie 44 wiersze zmienione</td><td>~20,7 ms</td><td><b>~7,7 ms</b></td><td>~2,7×</td></tr>
-                <tr><td><code>render_tree</code> projektu</td><td>3,8 ms</td><td><b>0,70 ms</b></td><td>~5,4×</td></tr>
-                <tr><td>Pełne przerysowanie panelu drzewa</td><td>7,7 ms</td><td><b>~1,5 ms</b></td><td>~5×</td></tr>
-                <tr><td>Feed VT — czyste ASCII</td><td>4,3 MB/s</td><td><b>~17 MB/s</b></td><td>~4×</td></tr>
-                <tr><td>Feed VT — surowa klatka OpenCode (18,5 kB)</td><td>~8,3 ms</td><td><b>~3,1 ms</b></td><td>~2,7×</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-        <div class="perf-cards">
-          <div class="clay-card perf-card"><span class="perf-big text-cta">1,3 ms</span><span>zmiana jednego wiersza</span></div>
-          <div class="clay-card perf-card"><span class="perf-big text-purple">0,70 ms</span><span>render drzewa</span></div>
-          <div class="clay-card perf-card"><span class="perf-big text-blue">~17 MB/s</span><span>parser VT (ASCII)</span></div>
-          <div class="clay-card perf-card"><span class="perf-big">135</span><span>testów bez wyświetlacza</span></div>
         </div>
       </div>
     </section>
 
     <!-- INSTALL -->
-    <section class="section band-cream" id="instalacja">
+    <section class="section section-white" id="instalacja">
       <div class="wrap">
         <div class="section-head center">
-          <span class="pill-badge bg-blue">Start w minutę</span>
-          <h2>Instalacja bez roota</h2>
-          <p>Linux z GTK4 i Wayland lub X11 (testowane na CachyOS / KDE Plasma 6). Python 3.10+, PyGObject, Pango, Cairo.</p>
+          <span class="pill-badge bg-blue">Instalacja</span>
+          <h2>Jedna komenda. Reszta dzieje się sama.</h2>
+          <p>Wklej poniższą komendę w terminalu i naciśnij Enter. Instalator pobierze Termiiiinala, uzupełni brakujące składniki i przygotuje wszystko do pracy.</p>
         </div>
+
+        <div class="clay-card command-card install-command">
+          <div class="command-head">
+            <span>Wklej w terminalu i naciśnij Enter</span>
+            <button class="copy-btn" type="button" data-copy-target="#cmd-install">Kopiuj</button>
+          </div>
+          <pre id="cmd-install"><code>curl -fsSL https://gabeczkag.github.io/termiiiinal/install.sh | bash</code></pre>
+          <p class="install-hint">Po zakończeniu wpisz <code>termiiiinal</code> — kreator pierwszego uruchomienia poprowadzi Cię dalej.</p>
+        </div>
+
         <div class="install-grid">
           <div class="clay-card step">
-            <div class="step-head"><span class="step-num tile tile-peach">1</span><h3>Zależności</h3></div>
-            <pre><code># Arch / CachyOS
-sudo pacman -S python-gobject gtk4 pango \
-  cairo python-cairo git</code></pre>
-            <p class="muted">Opcjonalnie: <code>xdg-utils</code> do otwierania plików.</p>
+            <div class="step-head"><span class="step-num tile tile-peach"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"/></svg></span><h3>Pobierze aplikację</h3></div>
+            <p>Najnowsza wersja Termiiiinala trafi od razu w Twoje miejsce — bez ręcznego kopiowania plików.</p>
           </div>
           <div class="clay-card step">
-            <div class="step-head"><span class="step-num tile tile-blue">2</span><h3>Instalacja</h3></div>
-            <pre><code>cd betterterminalk
-./install.sh</code></pre>
-            <p class="muted">Tworzy symlinki w <code>~/.local/bin</code> (<code>termiiiinal</code>, <code>termiiiinal-opencode-sync</code>, nakładkę <code>opencode</code>), wpis w menu i ikonę.</p>
+            <div class="step-head"><span class="step-num tile tile-blue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4v5c0 4-3 7-8 9-5-2-8-5-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg></span><h3>Przygotuje wszystko</h3></div>
+            <p>Uzupełni brakujące składniki, zadba o czytelną czcionkę i od razu dopasuje OpenCode, jeśli go używasz.</p>
           </div>
           <div class="clay-card step">
-            <div class="step-head"><span class="step-num tile tile-purple">3</span><h3>Pierwsze uruchomienie</h3></div>
-            <pre><code>termiiiinal</code></pre>
-            <p class="muted">Przy pierwszym starcie otworzy się kreator w terminalu: motyw, czcionka, układ i powłoka. Po zapisie terminal startuje od razu.</p>
+            <div class="step-head"><span class="step-num tile tile-purple"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14v11H5zM8 11l2.5 2L8 15M12.5 15H16"/></svg></span><h3>Doda wygodne skróty</h3></div>
+            <p>Termiiiinal pojawi się w menu, jako polecenie <code>termiiiinal</code> i z własną ikoną — zawsze pod ręką.</p>
           </div>
         </div>
 
-        <div class="clay-card clone-card">
-          <div class="command-head">
-            <span>Klonowanie z GitHuba</span>
-            <button class="copy-btn" type="button" data-copy-target="#cmd-clone">Kopiuj</button>
-          </div>
-          <pre id="cmd-clone"><code>git clone <span class="repo-clone">https://github.com/TWOJ-LOGIN/termiiiinal.git</span>
-cd termiiiinal &amp;&amp; ./install.sh &amp;&amp; termiiiinal</code></pre>
-          <p class="muted small clone-note">Link i polecenie automatycznie dostosowują się do właściciela i nazwy repozytorium, gdy strona działa na GitHub Pages.</p>
-        </div>
+        <p class="install-note muted">Działa na Linuxie — zarówno na Wayland, jak i X11. <span>Instalacja nie wymaga konta roota.</span></p>
 
         <div class="clay-card shortcuts">
-          <h3>Najważniejsze skróty</h3>
+          <h3>Przydatne skróty</h3>
           <div class="shortcut-grid">
-            <div><span class="keys"><kbd>↑</kbd><kbd>↓</kbd></span><span>wybór w drzewie</span></div>
+            <div><span class="keys"><kbd>↑</kbd><kbd>↓</kbd></span><span>wybór pliku w drzewie</span></div>
             <div><span class="keys"><kbd>Enter</kbd></span><span>wejście do folderu / otwarcie pliku</span></div>
-            <div><span class="keys"><kbd>←</kbd><kbd>Backspace</kbd></span><span>folder wyżej</span></div>
-            <div><span class="keys"><kbd>Tab</kbd><kbd>F6</kbd><kbd>Esc</kbd></span><span>przełączenie drzewo ↔ shell</span></div>
+            <div><span class="keys"><kbd>←</kbd><kbd>Backspace</kbd></span><span>powrót do folderu wyżej</span></div>
+            <div><span class="keys"><kbd>Tab</kbd><kbd>F6</kbd><kbd>Esc</kbd></span><span>przełączenie pliki ↔ terminal</span></div>
             <div><span class="keys"><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>T</kbd></span><span>następny motyw</span></div>
-            <div><span class="keys"><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>+</kbd><kbd>−</kbd><kbd>0</kbd></span><span>rozmiar czcionki (zapisuje się)</span></div>
+            <div><span class="keys"><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>+</kbd><kbd>−</kbd><kbd>0</kbd></span><span>rozmiar czcionki</span></div>
             <div><span class="keys"><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>N</kbd></span><span>nowe okno</span></div>
             <div><span class="keys"><kbd>F11</kbd></span><span>pełny ekran</span></div>
           </div>
@@ -525,7 +448,7 @@ cd termiiiinal &amp;&amp; ./install.sh &amp;&amp; termiiiinal</code></pre>
     </section>
 
     <!-- CTA -->
-    <section class="section section-white cta-section">
+    <section class="section band-cream cta-section">
       <div class="wrap">
         <div class="clay-card cta-card bg-mint">
           <span class="cta-deco tile tile-peach tile-lg" aria-hidden="true">
@@ -533,7 +456,7 @@ cd termiiiinal &amp;&amp; ./install.sh &amp;&amp; termiiiinal</code></pre>
           </span>
           <div class="cta-copy">
             <h2>Twój terminal może wyglądać lepiej.</h2>
-            <p>Zainstaluj Termiiiinala w trzech krokach i sprawdź drzewo katalogów, motywy oraz OpenCode w jednym oknie.</p>
+            <p>Jedna komenda dzieli Cię od terminala, w którym pliki i ulubiona powłoka są wreszcie w jednym miejscu.</p>
           </div>
           <div class="cta-actions">
             <a class="btn btn-primary btn-lg" href="#instalacja">Zainstaluj teraz</a>
@@ -553,10 +476,10 @@ cd termiiiinal &amp;&amp; ./install.sh &amp;&amp; termiiiinal</code></pre>
           </span>
           <span class="brand-name">Termiiiinal</span>
         </a>
-        <p class="muted">Sam terminal — bez UI GTK — z klikalnym drzewem, stale aktywnym shellem, komendą <code>motywy</code> i kreatorem konfiguracji.</p>
+        <p class="muted">Nowoczesny terminal dla Linuksa — pliki, ulubiona powłoka i pięć motywów w jednym, eleganckim oknie.</p>
       </div>
       <div>
-        <h4>Projekt</h4>
+        <h4>Odkrywaj</h4>
         <ul>
           <li><a href="#funkcje">Funkcje</a></li>
           <li><a href="#zrzut">Zrzut ekranu</a></li>
@@ -565,18 +488,17 @@ cd termiiiinal &amp;&amp; ./install.sh &amp;&amp; termiiiinal</code></pre>
         </ul>
       </div>
       <div>
-        <h4>Dokumentacja</h4>
+        <h4>Więcej</h4>
         <ul>
-          <li><a href="#wydajnosc">Wydajność</a></li>
           <li><a href="#instalacja">Instalacja</a></li>
-          <li><a href="https://github.com/gabeczkag/termiiiinal" target="_blank" rel="noopener">Repozytorium</a></li>
-          <li><a href="https://github.com/gabeczkag/termiiiinal/blob/main/README.md" target="_blank" rel="noopener">README</a></li>
+          <li><a href="https://github.com/gabeczkag/termiiiinal" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="https://github.com/gabeczkag/termiiiinal/blob/main/README.md" target="_blank" rel="noopener">Dokumentacja</a></li>
         </ul>
       </div>
       <div>
-        <h4>Licencje i czcionki</h4>
-        <p class="muted small">Ikony w drzewie: Nerd Fonts (Font Awesome, Devicons, Seti UI). Ikona aplikacji: Font Awesome Free 6. Czcionki strony: Fredoka i Nunito (SIL OFL 1.1).</p>
-        <p class="muted small">Strona jest statyczna — działa też offline z folderu <code>docs/</code>.</p>
+        <h4>Drobny druk</h4>
+        <p class="muted small">Czcionki strony: Fredoka i Nunito (SIL OFL 1.1). Ikony w aplikacji pochodzą z otwartych zestawów ikon.</p>
+        <p class="muted small">Strona jest w pełni statyczna i działa również offline.</p>
       </div>
     </div>
     <div class="wrap footer-bottom">

@@ -189,9 +189,16 @@ Statyczna, samowystarczalna strona landing page jest w `docs/`:
 - `docs/index.html` — strona w stylu **Claymorphism / educational-platform** (pastelowe kolory, grube 3px obramowania, offsetowe cienie, zaokrąglone karty 24px, Fredoka + Nunito): hero z podglądem terminala, funkcje, zrzut, interaktywny wybór motywów, OpenCode, tabela wydajności, instalacja i skróty,
 - `docs/style.css` + `docs/app.js` — zero zależności zewnętrznych; lokalne czcionki Fredoka/Nunito (`docs/fonts/`, OFL), przełącznik 5 motywów podglądu terminala (te same palety co w aplikacji), kopiowanie poleceń, menu mobilne, automatyczne linki do repozytorium na GitHub Pages; kontrast tekstu min. 4.5:1 (WCAG AA),
 - `docs/icon.svg`, `docs/screenshot.png`, `docs/.nojekyll`,
+- `docs/install.sh` — samodzielny instalator dla `curl … | bash` (pobiera aplikację do `~/.local/share/termiiiinal` i uruchamia auto-instalator),
 - `.github/workflows/pages.yml` — automatyczny deploy na GitHub Pages po pushu na `main`.
 
-Publikacja: utwórz repozytorium na GitHubie, wypchnij `main`, a potem w **Settings → Pages** wybierz **Source: GitHub Actions** (albo **Deploy from a branch → main → /docs**). Linki „GitHub” i polecenie `git clone` na stronie same podstawią właściciela i nazwę repozytorium, gdy strona działa na `*.github.io`.
+Strona jest w pełni **dla klienta** (bez technicznych badge'y typu GTK4/Python/VT100) i ma jedną komendę instalacji z auto-uruchomieniem:
+
+```bash
+curl -fsSL https://gabeczkag.github.io/termiiiinal/install.sh | bash
+```
+
+Publikacja: repozytorium jest podłączone do GitHuba; po pushu na `main` workflow publikuje stronę pod `https://gabeczkag.github.io/termiiiinal/`. Linki „GitHub” na stronie same wykrywają właściciela i nazwę repozytorium.
 
 ## 🚀 Uruchomienie
 

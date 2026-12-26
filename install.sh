@@ -4,7 +4,18 @@
 # sudo tylko wtedy, gdy trzeba doinstalować pakiety systemowe).
 set -euo pipefail
 
-ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+SELF_DIR=""
+if [[ -n "${BASH_SOURCE[0]:-}" && -f "${BASH_SOURCE[0]}" ]]; then
+  SELF_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+fi
+if [[ -n "$SELF_DIR" && -x "$SELF_DIR/bin/termiiiinal" ]]; then
+  ROOT="$SELF_DIR"
+else
+  # Uruchomienie przez `curl ... | bash` (albo skrypt poza repozytorium):
+  # instalator pobierze aplikację do ~/.local/share/termiiiinal.
+  ROOT="${XDG_DATA_HOME:-$HOME/.local/share}/termiiiinal"
+fi
+ARCHIVE_URL="${TERMIIIINAL_ARCHIVE_URL:-https://codeload.github.com/gabeczkag/termiiiinal/tar.gz/refs/heads/main}"
 BIN_DIR="$HOME/.local/bin"
 APPS_DIR="$HOME/.local/share/applications"
 ICON_DIR="$HOME/.local/share/icons/hicolor/scalable/apps"
@@ -252,7 +263,50 @@ PY
   fi
 }
 
+bootstrap_repo() {
+  local tmp src old
+  tmp="$(mktemp -d)"
+  log "→ Pobieram najnowszą wersję Termiiiinala..."
+  if ! download_file "$ARCHIVE_URL" "$tmp/repo.tar.gz"; then
+    log "❌ Nie udało się pobrać Termiiiinala z $ARCHIVE_URL"
+    rm -rf "$tmp"
+    exit 1
+  fi
+  if have tar; then
+    tar -xzf "$tmp/repo.tar.gz" -C "$tmp" || { log "❌ Nie udało się rozpakować archiwum."; rm -rf "$tmp"; exit 1; }
+  elif have "$PYTHON"; then
+    "$PYTHON" - "$tmp/repo.tar.gz" "$tmp" <<'PY' || { log "❌ Nie udało się rozpakować archiwum."; rm -rf "$tmp"; exit 1; }
+import sys, tarfile
+with tarfile.open(sys.argv[1], "r:gz") as t:
+    t.extractall(sys.argv[2])
+PY
+  else
+    log "❌ Brak tar/Pythona do rozpakowania archiwum."
+    rm -rf "$tmp"
+    exit 1
+  fi
+  src="$(find "$tmp" -mindepth 1 -maxdepth 1 -type d | head -n 1)"
+  if [[ -z "$src" || ! -x "$src/bin/termiiiinal" ]]; then
+    log "❌ Pobrane archiwum nie zawiera Termiiiinala."
+    rm -rf "$tmp"
+    exit 1
+  fi
+  mkdir -p "$(dirname "$ROOT")"
+  old="$ROOT.old.$$"
+  if [[ -e "$ROOT" ]]; then mv "$ROOT" "$old" 2>/dev/null || true; fi
+  if ! mv "$src" "$ROOT" 2>/dev/null; then
+    mkdir -p "$ROOT"
+    cp -a "$src/." "$ROOT/"
+  fi
+  rm -rf "$old" "$tmp"
+  log "✓ Termiiiinal pobrany do $ROOT"
+}
+
 log "🚀 Termiiiinal — auto-instalator"
+
+if [[ ! -x "$ROOT/bin/termiiiinal" ]]; then
+  bootstrap_repo
+fi
 
 if [[ "$SKIP_DEPS" -eq 0 ]]; then
   resolve_deps || exit 1
