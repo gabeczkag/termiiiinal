@@ -186,8 +186,8 @@ Co to daje:
 
 Statyczna, samowystarczalna strona landing page jest w `docs/`:
 
-- `docs/index.html` — hero, funkcje, zrzut, interaktywny wybór motywów, OpenCode, tabela wydajności, instalacja i skróty,
-- `docs/style.css` + `docs/app.js` — zero zależności zewnętrznych, przełącznik 5 motywów (te same palety co w aplikacji), kopiowanie poleceń, menu mobilne, automatyczne linki do repozytorium na GitHub Pages,
+- `docs/index.html` — strona w stylu **Claymorphism / educational-platform** (pastelowe kolory, grube 3px obramowania, offsetowe cienie, zaokrąglone karty 24px, Fredoka + Nunito): hero z podglądem terminala, funkcje, zrzut, interaktywny wybór motywów, OpenCode, tabela wydajności, instalacja i skróty,
+- `docs/style.css` + `docs/app.js` — zero zależności zewnętrznych; lokalne czcionki Fredoka/Nunito (`docs/fonts/`, OFL), przełącznik 5 motywów podglądu terminala (te same palety co w aplikacji), kopiowanie poleceń, menu mobilne, automatyczne linki do repozytorium na GitHub Pages; kontrast tekstu min. 4.5:1 (WCAG AA),
 - `docs/icon.svg`, `docs/screenshot.png`, `docs/.nojekyll`,
 - `.github/workflows/pages.yml` — automatyczny deploy na GitHub Pages po pushu na `main`.
 
@@ -203,11 +203,20 @@ cd /home/gabeczkag/betterterminalk
 albo po instalacji:
 
 ```bash
-./install.sh        # raz; tworzy ~/.local/bin/termiiiinal i symlinki, wpis w menu, ikonę
+./install.sh        # auto-instalator: zależności, Nerd Font, gh, symlinki, OpenCode
 termiiiinal
 ```
 
-`install.sh` (bez roota) instaluje:
+`install.sh` to **auto-instalator** (bez roota; `sudo` tylko gdy trzeba doinstalować pakiety):
+
+- sprawdza Pythona + PyGObject/GTK4/Pango/Cairo i w razie braku doinstalowuje pakiet przez `pacman` / `apt-get` / `dnf` / `zypper`,
+- jeśli nie ma żadnej czcionki Nerd Font, pobiera MesloLGS Nerd Font Mono (tylko wariant Mono) do `~/.local/share/fonts`,
+- jeśli brakuje GitHub CLI, pobiera `gh` do `~/.local/bin`,
+- tworzy symlinki, wpis w menu, ikonę, nakładkę `opencode` i synchronizuje motywy/plugin OpenCode.
+
+Opcje: `--skip-deps`, `--skip-font`, `--skip-gh`, `--uninstall`, `--help`.
+
+`install.sh` instaluje:
 - `~/.local/bin/termiiiinal` → `bin/termiiiinal`,
 - `~/.local/bin/termiiiinal-tree` → `bin/tree`,
 - `~/.local/bin/termiiiinal-motyw` → `bin/motywy`,

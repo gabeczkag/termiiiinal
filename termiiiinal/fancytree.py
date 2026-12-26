@@ -577,9 +577,10 @@ class Palette:
         self.bg = hex_to_rgb(t["bg"])
         self.fg = hex_to_rgb(t["fg"])
         self.pal = [hex_to_rgb(c) for c in t["palette"]]
-        self.muted = _mix(self.fg, self.bg, 0.48)
-        self.dim = _mix(self.fg, self.bg, 0.64)
-        self.bg_mid = _mix(self.fg, self.bg, 0.80)
+        # Kontrast tekstu na tle min. ~4.5:1 (WCAG AA) — także dla metadanych.
+        self.muted = _mix(self.fg, self.bg, 0.44)
+        self.dim = _mix(self.fg, self.bg, 0.48)
+        self.bg_mid = _mix(self.fg, self.bg, 0.64)
         self.accent = self.pal[6]
         self.accent2 = self.pal[5]
         self.green = self.pal[2]

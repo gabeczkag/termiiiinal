@@ -2,47 +2,46 @@
 (() => {
   "use strict";
 
-  /* Palety 1:1 z termiiiinal/themes.py */
+  /* Palety 1:1 z termiiiinal/themes.py — podgląd terminala na stronie */
   const THEMES = {
     neon: {
       label: "Neon", desc: "granat · cyjan · fiolet",
-      bg: "#070b14", fg: "#d8f3ff", cursor: "#57e6ff", cursor_text: "#071019",
-      selection_bg: "#1f4a68", selection_fg: "#ffffff",
+      bg: "#070b14", fg: "#d8f3ff", cursor: "#57e6ff",
+      selection_bg: "#1f4a68",
       palette: ["#1a2233", "#ff6b81", "#5ff5a0", "#ffd76e", "#63b3ff", "#c47bff", "#57e6ff", "#d8f3ff",
                 "#3a4a66", "#ff8fa3", "#8affc1", "#ffe49a", "#8fcaff", "#d9a8ff", "#8ff0ff", "#ffffff"],
     },
     matrix: {
       label: "Matrix", desc: "czerń · neonowa zieleń",
-      bg: "#030a04", fg: "#b6ffc5", cursor: "#4dff88", cursor_text: "#021208",
-      selection_bg: "#145c2b", selection_fg: "#eaffef",
+      bg: "#030a04", fg: "#b6ffc5", cursor: "#4dff88",
+      selection_bg: "#145c2b",
       palette: ["#06140a", "#ff6b6b", "#4dff88", "#d9ff70", "#4fb7ff", "#b388ff", "#63ffd0", "#b6ffc5",
                 "#1f4a2c", "#ff8f8f", "#8cffb1", "#edffa8", "#8ed2ff", "#d3b8ff", "#a8ffe6", "#ffffff"],
     },
     sunset: {
       label: "Sunset", desc: "śliwka · róż · pomarańcz",
-      bg: "#160a16", fg: "#ffe6ef", cursor: "#ffb07d", cursor_text: "#2a1020",
-      selection_bg: "#6b2f52", selection_fg: "#fff5fa",
+      bg: "#160a16", fg: "#ffe6ef", cursor: "#ffb07d",
+      selection_bg: "#6b2f52",
       palette: ["#2a1428", "#ff6b86", "#8ff0b0", "#ffd67a", "#8aa7ff", "#ff7ac8", "#ffb07d", "#ffe6ef",
                 "#5b3354", "#ff9ab0", "#b7ffcf", "#ffe6a6", "#b3c4ff", "#ffa8dc", "#ffd0a8", "#ffffff"],
     },
     ocean: {
       label: "Ocean", desc: "głębia · turkus · błękit",
-      bg: "#04131c", fg: "#dbfaff", cursor: "#45d6d6", cursor_text: "#032029",
-      selection_bg: "#1a5a73", selection_fg: "#f0fdff",
+      bg: "#04131c", fg: "#dbfaff", cursor: "#45d6d6",
+      selection_bg: "#1a5a73",
       palette: ["#082230", "#ff7f8f", "#70edc0", "#ffe08a", "#5aa8ff", "#9b8cff", "#45d6d6", "#dbfaff",
                 "#31586b", "#ffa3af", "#a3f7d7", "#fff0b8", "#8fc6ff", "#c0b6ff", "#8ff0f0", "#ffffff"],
     },
     retro: {
       label: "Retro", desc: "CRT · bursztyn",
-      bg: "#0d0d0d", fg: "#ffdca3", cursor: "#ffc36b", cursor_text: "#221607",
-      selection_bg: "#5a4426", selection_fg: "#fff3dc",
+      bg: "#0d0d0d", fg: "#ffdca3", cursor: "#ffc36b",
+      selection_bg: "#5a4426",
       palette: ["#1b1712", "#ff7b7b", "#9be38a", "#ffe08a", "#8ab8e6", "#d6a3e6", "#7fd6c2", "#ffdca3",
                 "#4a3f31", "#ffa0a0", "#c0f0b3", "#fff0b8", "#aed0f2", "#e8c2f2", "#a5e8d9", "#ffffff"],
     },
   };
 
   const STORAGE_KEY = "termiiiinal-theme";
-  const root = document.documentElement;
 
   const hexToRgb = (hex) => {
     const v = hex.replace("#", "");
@@ -50,48 +49,37 @@
   };
   const mix = (a, b, t) => {
     const A = hexToRgb(a), B = hexToRgb(b);
-    const c = A.map((v, i) => Math.round(v + (B[i] - v) * t));
-    return "#" + c.map((v) => v.toString(16).padStart(2, "0")).join("");
-  };
-  const rgba = (hex, alpha) => {
-    const [r, g, b] = hexToRgb(hex);
-    return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+    return "#" + A.map((v, i) => Math.round(v + (B[i] - v) * t).toString(16).padStart(2, "0")).join("");
   };
 
   function applyTheme(name, persist = true) {
-    const t = THEMES[name] || THEMES.neon;
+    const id = name in THEMES ? name : "neon";
+    const t = THEMES[id];
     const vars = {
-      "--bg": t.bg,
-      "--fg": t.fg,
-      "--selection-bg": t.selection_bg,
-      "--selection-fg": t.selection_fg,
-      "--cursor": t.cursor,
-      "--accent": t.palette[6],
-      "--accent2": t.palette[5],
-      "--green": t.palette[2],
-      "--yellow": t.palette[3],
-      "--red": t.palette[1],
-      "--blue": t.palette[4],
-      "--muted": mix(t.fg, t.bg, 0.58),
-      "--dim": mix(t.fg, t.bg, 0.40),
-      "--surface": mix(t.bg, t.fg, 0.055),
-      "--panel": mix(t.bg, t.fg, 0.095),
-      "--panel-2": mix(t.bg, t.fg, 0.145),
-      "--border": rgba(t.fg, 0.12),
-      "--border-strong": rgba(t.fg, 0.24),
+      "--t-bg": t.bg,
+      "--t-fg": t.fg,
+      "--t-muted": mix(t.bg, t.fg, 0.82),
+      "--t-dim": mix(t.bg, t.fg, 0.68),
+      "--t-accent": t.palette[6],
+      "--t-accent2": t.palette[5],
+      "--t-green": t.palette[2],
+      "--t-yellow": t.palette[3],
+      "--t-blue": t.palette[4],
+      "--t-purple": t.palette[5],
+      "--t-cursor": t.cursor,
+      "--t-selection-bg": t.selection_bg,
     };
-    for (const [key, value] of Object.entries(vars)) root.style.setProperty(key, value);
-    root.dataset.theme = name in THEMES ? name : "neon";
-
-    const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", t.bg);
+    document.querySelectorAll(".preview-terminal").forEach((el) => {
+      el.dataset.theme = id;
+      for (const [key, value] of Object.entries(vars)) el.style.setProperty(key, value);
+    });
 
     document.querySelectorAll("[data-theme-choice]").forEach((btn) => {
-      const active = btn.dataset.themeChoice === root.dataset.theme;
+      const active = btn.dataset.themeChoice === id;
       btn.classList.toggle("active", active);
       btn.setAttribute("aria-pressed", active ? "true" : "false");
     });
-    const id = root.dataset.theme;
+
     const setText = (sel, text) => { const el = document.querySelector(sel); if (el) el.textContent = text; };
     setText("#mock-theme-name", t.label);
     setText("#mock-theme-desc", t.desc);
@@ -100,7 +88,7 @@
     setText("#mock-theme-oc", `termiiiinal-${id}`);
 
     if (persist) {
-      try { localStorage.setItem(STORAGE_KEY, root.dataset.theme); } catch (_) {}
+      try { localStorage.setItem(STORAGE_KEY, id); } catch (_) {}
     }
   }
 
@@ -206,33 +194,10 @@
     });
   }
 
-  function initReveal() {
-    const items = Array.from(document.querySelectorAll(".reveal"));
-    if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      return; // treść jest domyślnie widoczna
-    }
-    const fold = window.innerHeight * 0.94;
-    const below = items.filter((el) => el.getBoundingClientRect().top > fold);
-    if (below.length === 0) return;
-    const observer = new IntersectionObserver((entries) => {
-      for (const entry of entries) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("visible");
-          observer.unobserve(entry.target);
-        }
-      }
-    }, { threshold: 0.06, rootMargin: "0px 0px -36px 0px" });
-    below.forEach((el) => {
-      el.classList.add("will-reveal");
-      observer.observe(el);
-    });
-  }
-
   document.addEventListener("DOMContentLoaded", () => {
     initThemes();
     initCopyButtons();
     initRepoLinks();
     initNav();
-    initReveal();
   });
 })();

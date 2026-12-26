@@ -31,6 +31,14 @@ def fg(hex_color: str, text: str, bold: bool = False) -> str:
     return f"{'\x1b[1m' if bold else ''}\x1b[38;2;{r};{g};{b}m{text}\x1b[0m"
 
 
+def muted_hex(theme: dict, amount: float = 0.44) -> str:
+    """Kolor przygaszonego tekstu o kontraście >= 4.5:1 na tle motywu."""
+    f = hex_to_rgb(theme["fg"])
+    b = hex_to_rgb(theme["bg"])
+    rgb = [int(round((f[i] + (b[i] - f[i]) * amount) * 255)) for i in range(3)]
+    return "#{:02x}{:02x}{:02x}".format(*rgb)
+
+
 def active_theme() -> str:
     env = os.environ.get("TERMIIIINAL_THEME")
     cfg = load_config()
@@ -73,9 +81,10 @@ def print_list(color: bool, active: str) -> None:
         swatch = "███"
         if color:
             swatch = (fg(pal[6], "█") + fg(pal[5], "█") + fg(pal[4], "█"))
-            num = fg(t["palette"][8] if not is_active else pal[6], f"{i}", True)
+            muted = muted_hex(t)
+            num = fg(pal[6] if is_active else muted, f"{i}", True)
             nlabel = fg(pal[6] if is_active else t["fg"], f"{t['label']:<8}", True)
-            desc = fg(t["palette"][8], DESC.get(name, ""))
+            desc = fg(muted, DESC.get(name, ""))
             tail = "  " + fg(pal[2], "● aktywny", True) if is_active else ""
             mark = fg(pal[6], marker, True)
             print(f"  {mark} {num}  {nlabel} {swatch}  {desc:<26}{tail}")
